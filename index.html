@@ -15,7 +15,7 @@
       <a class="brand" href="#top">Vikas Mishra</a>
       <nav class="site-nav" aria-label="Page">
         <a href="#summary">Summary</a>
-        <a href="#case-study">Case study</a>
+        <a href="#case-study">Case studies</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
         <a href="#publications">Publications</a>
@@ -69,10 +69,13 @@
         <p class="case-meta">Lead Architect · Soothsayer Analytics · 2023 – Present</p>
         <div class="prose">
           <p>Enterprise GenAI platform. Classic assistants, the agent runtime, and workflow execution stay on separate paths behind a Python Quart API.</p>
+          <p>Assistant provisioning covers RAG and non-RAG use cases, including guided setup, ingestion progress, and In-Context Generation for non-RAG answers.</p>
+          <p>Hosted on Azure App Service and AKS, with Microsoft Entra ID authentication, role-based access control, and Azure Key Vault. OpenAI and Claude through Azure AI Foundry, SharePoint and OneDrive knowledge retrieval, Prompt Shields, Azure Content Safety, and Redis response caching.</p>
         </div>
 
         <figure class="diagram">
           <figcaption>Platform structure</figcaption>
+          <p class="diagram-hint">Scroll sideways to see the full diagram.</p>
           <svg viewBox="0 0 920 560" role="img" aria-labelledby="diagram-title diagram-desc">
             <title id="diagram-title">SoothGPT / AuGENT platform structure</title>
             <desc id="diagram-desc">React frontend connects to the Quart API. The Quart API connects to the assistant path, the agent runtime, and the workflow engine. The assistant path and retrieval connect to Azure models and Azure AI Search. The workflow engine connects to SQL and Blob. Retrieval also connects to SQL.</desc>
@@ -133,50 +136,82 @@
           </svg>
         </figure>
 
-        <article class="card workflow-card">
-          <h3>Workflow engine</h3>
-          <dl class="fact-list">
-            <div>
-              <dt>Problem</dt>
-              <dd>Workflow execution needs a predictable next step. A run can also need to wait for human review and resume.</dd>
-            </div>
-            <div>
-              <dt>Architecture</dt>
-              <dd>Workflows are JSON graphs that are validated, compiled, and published. A worker claims SQL or memory queue items and runs a deterministic executor. Execution starts from time-based schedules and from Azure Blob Storage and Outlook events.</dd>
-            </div>
-            <div>
-              <dt>Engineering decision</dt>
-              <dd>The executor follows graph ports instead of asking a model for the next step.</dd>
-            </div>
-          </dl>
-        </article>
-
-        <div class="capability-grid">
-          <article class="card">
+        <div class="case-studies">
+          <article class="card case-card">
             <h3>Agent runtime</h3>
-            <p>Dedicated agent runtime, separate from classic assistant chat. Creation moves from draft and provisioning through preview, evaluation, publishing, and monitoring. Published chat runs through an orchestrator ReAct loop and bound tools.</p>
-            <p>Assistant provisioning covers RAG and non-RAG use cases, including guided setup, ingestion progress, and In-Context Generation for non-RAG answers.</p>
+            <dl class="fact-list">
+              <div>
+                <dt>Responsibilities</dt>
+                <dd>Designed and developed a dedicated agent runtime, separate from classic assistant chat.</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>Creation moves from draft and provisioning through preview, evaluation, publishing, and monitoring. Published chat runs through an orchestrator ReAct loop and bound tools.</dd>
+              </div>
+              <div>
+                <dt>Design decision</dt>
+                <dd>The agent runtime stays separate from classic assistant chat and from the workflow engine.</dd>
+              </div>
+            </dl>
           </article>
-          <article class="card">
-            <h3>Retrieval</h3>
-            <p>Four retrieval modes: Document RAG over a use-case index, Hybrid RAG across document and SQL sources, Structured RAG as LangGraph natural-language-to-SQL, and Agentic RAG as a LangGraph planner loop over document search, SQL, and web search.</p>
-            <p>Document RAG question answering on Quart uses grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient. LangGraph orchestrates intent classification and corrective retrieval. A citation opens the source PDF at the cited page.</p>
-            <p>Document ingestion is a SQL-configured batch pipeline for PDF, PPTX, and audio. It rebuilds an Azure AI Search index with semantic ranking. Refresh is an admin rescan and a full index rebuild.</p>
-          </article>
-          <article class="card">
-            <h3>Cloud infrastructure</h3>
-            <p>Hosted on Azure App Service and AKS, with Microsoft Entra ID authentication, role-based access control, and Azure Key Vault.</p>
-            <p>OpenAI and Claude through Azure AI Foundry, SharePoint and OneDrive knowledge retrieval, Prompt Shields, Azure Content Safety, and Redis response caching.</p>
-          </article>
-        </div>
 
-        <div class="decisions">
-          <h3>Architecture decisions</h3>
-          <ul>
-            <li>The agent runtime stays separate from the workflow engine. Published agent chat uses an orchestrator ReAct loop and bound tools. Workflow runs follow graph ports instead of asking a model for the next step.</li>
-            <li>Retrieval uses four modes because the sources differ: a document index, document and SQL evidence together, natural language to SQL, and a planner loop over document search, SQL, and web search.</li>
-            <li>Quart handles the API. Document RAG question answering runs on Quart, with grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient.</li>
-          </ul>
+          <article class="card case-card">
+            <h3>Retrieval</h3>
+            <dl class="fact-list">
+              <div>
+                <dt>Responsibilities</dt>
+                <dd>Architected four retrieval modes and engineered Document RAG question answering on Quart.</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>Document RAG uses a use-case index. Hybrid RAG routes across document and SQL sources and fuses the evidence. Structured RAG is LangGraph natural-language-to-SQL over a schema index. Agentic RAG is a LangGraph planner loop over document search, SQL, and web search. Question answering uses grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient. LangGraph orchestrates intent classification and corrective retrieval. A citation opens the source PDF at the cited page.</dd>
+              </div>
+              <div>
+                <dt>Design decision</dt>
+                <dd>Retrieval uses four modes because the sources differ. Document RAG question answering runs on the Quart API.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card case-card">
+            <h3>Workflow engine</h3>
+            <dl class="fact-list">
+              <div>
+                <dt>Problem</dt>
+                <dd>A run follows a defined next step and can wait for human review, then resume.</dd>
+              </div>
+              <div>
+                <dt>Responsibilities</dt>
+                <dd>Architected and developed a durable workflow engine.</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>Workflows are JSON graphs that are validated, compiled, and published. A worker claims SQL or memory queue items and runs a deterministic executor. Execution starts from time-based schedules and from Azure Blob Storage and Outlook events.</dd>
+              </div>
+              <div>
+                <dt>Design decision</dt>
+                <dd>The executor follows graph ports instead of asking a model for the next step.</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="card case-card">
+            <h3>Document ingestion</h3>
+            <dl class="fact-list">
+              <div>
+                <dt>Responsibilities</dt>
+                <dd>Developed document ingestion as a SQL-configured batch pipeline.</dd>
+              </div>
+              <div>
+                <dt>Architecture</dt>
+                <dd>The pipeline assigns readers and chunkers, splits PDF, PPTX, and audio, extracts and enriches text, and rebuilds an Azure AI Search index with semantic ranking.</dd>
+              </div>
+              <div>
+                <dt>Design decision</dt>
+                <dd>Refresh is an admin rescan and a full index rebuild.</dd>
+              </div>
+            </dl>
+          </article>
         </div>
       </section>
 
@@ -235,15 +270,15 @@
         <div class="skill-grid">
           <div class="card">
             <p class="skill-label">System design</p>
-            <p>Workflows, Quart, AsyncIO, REST APIs, retrieval</p>
+            <p>Multi-tenant assistants, agents, workflows, retrieval</p>
           </div>
           <div class="card">
             <p class="skill-label">AI architecture</p>
-            <p>Multi-tenant assistants, agents, workflows, Document RAG, Hybrid RAG, Structured RAG, Agentic RAG</p>
+            <p>LangChain, LangGraph, Azure OpenAI, Azure AI Foundry, Azure AI Search</p>
           </div>
           <div class="card">
-            <p class="skill-label">Frameworks and models</p>
-            <p>LangChain, LangGraph, Azure OpenAI, Azure AI Foundry, Azure AI Search, NL2SQL, semantic ranking</p>
+            <p class="skill-label">Retrieval and ingestion</p>
+            <p>Document RAG, Hybrid RAG, Structured RAG, Agentic RAG, NL2SQL, semantic ranking</p>
           </div>
           <div class="card">
             <p class="skill-label">Backend</p>

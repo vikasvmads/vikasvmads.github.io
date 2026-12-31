@@ -369,6 +369,11 @@ h3 {
   gap: 1rem;
 }
 
+section,
+.hero {
+  scroll-margin-top: 5.75rem;
+}
+
 .diagram {
   margin: 1.25rem 0 1.35rem;
   padding: 1rem 1rem 0.85rem;
@@ -376,6 +381,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
+  overflow-x: auto;
 }
 
 .diagram figcaption {
@@ -386,6 +392,14 @@ h3 {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.diagram-hint {
+  display: none;
+  margin: -0.25rem 0 0.7rem;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.86rem;
+  color: var(--muted);
 }
 
 .diagram svg {
@@ -416,8 +430,14 @@ h3 {
   stroke-width: 1.6;
 }
 
-.workflow-card {
-  margin: 0 0 1rem;
+.case-studies {
+  display: grid;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+.case-card h3 {
+  margin-bottom: 0.15rem;
 }
 
 .fact-list {
@@ -654,8 +674,21 @@ h3 {
     padding: 0.85rem 0.9rem;
   }
 
+  section,
+  .hero {
+    scroll-margin-top: 8.25rem;
+  }
+
+  .diagram-hint {
+    display: block;
+  }
+
+  .diagram svg {
+    min-width: 40rem;
+  }
+
   .diagram text {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .timeline span {
