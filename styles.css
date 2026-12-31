@@ -190,6 +190,23 @@ button:focus-visible {
   gap: 1.25rem;
 }
 
+.hero-identity {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.hero-photo {
+  width: 7.25rem;
+  height: 7.25rem;
+  flex: 0 0 auto;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px var(--accent), var(--shadow);
+  background: var(--surface-2);
+}
+
 .kicker {
   margin: 0 0 0.55rem;
   font-size: 0.78rem;
@@ -950,6 +967,16 @@ section,
 
   .hero {
     padding-top: 1.8rem;
+  }
+
+  .hero-identity {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-photo {
+    width: 6.5rem;
+    height: 6.5rem;
   }
 
   .hero-actions {
