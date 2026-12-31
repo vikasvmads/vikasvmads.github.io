@@ -381,11 +381,17 @@ section,
   border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  overflow-x: auto;
+}
+
+.diagram-small {
+  margin: 0.85rem 0 0.9rem;
+  padding: 0.85rem 0.85rem 0.75rem;
+  box-shadow: none;
+  background: #f7f4ee;
 }
 
 .diagram figcaption {
-  margin: 0 0 0.7rem;
+  margin: 0 0 0.55rem;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
@@ -394,40 +400,127 @@ section,
   color: var(--accent);
 }
 
-.diagram-hint {
-  display: none;
-  margin: -0.25rem 0 0.7rem;
+.diagram-note,
+.flow-note {
+  margin: 0 0 0.75rem;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 0.86rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
   color: var(--muted);
 }
 
-.diagram svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.flow {
+  display: grid;
+  justify-items: stretch;
+  gap: 0.35rem;
 }
 
-.diagram .node {
-  fill: #f7f4ee;
-  stroke: #1c4d44;
-  stroke-width: 1.5;
-}
-
-.diagram .node-strong {
-  fill: #e5f0eb;
-}
-
-.diagram text {
-  fill: #1b2421;
+.flow-box,
+.flow-store {
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 10px;
+  background: #f7f4ee;
   font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  font-size: 15px;
+  font-size: 0.98rem;
   font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
 }
 
-.diagram line {
-  stroke: #1c4d44;
-  stroke-width: 1.6;
+.flow-box span {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.flow-strong {
+  background: var(--accent-soft);
+}
+
+.flow-store {
+  background: #fffdf8;
+  font-weight: 600;
+}
+
+.flow-arrow {
+  margin: 0;
+  text-align: center;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.flow-paths,
+.mode-grid,
+.step-flow {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.flow-path {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+.flow-path .flow-note {
+  margin: 0.15rem 0 0;
+  text-align: center;
+}
+
+.flow-support {
+  margin-top: 0.7rem;
+}
+
+.step-flow {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.step-flow li {
+  counter-increment: step;
+  padding: 0.65rem 0.75rem 0.65rem 2.4rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffdf8;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  position: relative;
+}
+
+.step-flow li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0.7rem;
+  top: 0.65rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.diagram-small .flow-box {
+  background: #fffdf8;
+}
+
+.diagram-small .flow-note {
+  margin: 0.7rem 0 0.4rem;
+}
+
+.diagram-small .step-flow + .flow-note,
+.diagram-small .mode-grid {
+  margin-top: 0.15rem;
 }
 
 .case-studies {
@@ -626,6 +719,18 @@ section,
   .skill-grid .wide {
     grid-column: 1 / -1;
   }
+
+  .flow-paths {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .mode-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .flow-support {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 @media (max-width: 480px) {
@@ -679,16 +784,10 @@ section,
     scroll-margin-top: 8.25rem;
   }
 
-  .diagram-hint {
-    display: block;
-  }
-
-  .diagram svg {
-    min-width: 40rem;
-  }
-
-  .diagram text {
-    font-size: 15px;
+  .flow-box,
+  .flow-store,
+  .step-flow li {
+    font-size: 0.95rem;
   }
 
   .timeline span {

@@ -75,70 +75,70 @@
 
         <figure class="diagram">
           <figcaption>Platform structure</figcaption>
-          <p class="diagram-hint">Scroll sideways to see the full diagram.</p>
-          <svg viewBox="0 0 920 560" role="img" aria-labelledby="diagram-title diagram-desc">
-            <title id="diagram-title">SoothGPT / AuGENT platform structure</title>
-            <desc id="diagram-desc">React frontend connects to the Quart API. The Quart API connects to the assistant path, the agent runtime, and the workflow engine. The assistant path and retrieval connect to Azure models and Azure AI Search. The workflow engine connects to SQL and Blob. Retrieval also connects to SQL.</desc>
-            <defs>
-              <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M 0 0 L 10 5 L 0 10 z" fill="#1c4d44"></path>
-              </marker>
-            </defs>
-
-            <rect class="node" x="330" y="18" width="260" height="52" rx="10"></rect>
-            <text x="460" y="50" text-anchor="middle">React frontend</text>
-
-            <line x1="460" y1="70" x2="460" y2="108" marker-end="url(#arrow)"></line>
-
-            <rect class="node node-strong" x="330" y="112" width="260" height="52" rx="10"></rect>
-            <text x="460" y="144" text-anchor="middle">Quart API</text>
-
-            <line x1="460" y1="164" x2="460" y2="196"></line>
-            <line x1="150" y1="196" x2="770" y2="196"></line>
-            <line x1="150" y1="196" x2="150" y2="228" marker-end="url(#arrow)"></line>
-            <line x1="460" y1="196" x2="460" y2="228" marker-end="url(#arrow)"></line>
-            <line x1="770" y1="196" x2="770" y2="228" marker-end="url(#arrow)"></line>
-
-            <rect class="node" x="40" y="232" width="220" height="52" rx="10"></rect>
-            <text x="150" y="264" text-anchor="middle">Assistant path</text>
-            <rect class="node" x="350" y="232" width="220" height="52" rx="10"></rect>
-            <text x="460" y="264" text-anchor="middle">Agent runtime</text>
-            <rect class="node" x="660" y="232" width="220" height="52" rx="10"></rect>
-            <text x="770" y="264" text-anchor="middle">Workflow engine</text>
-
-            <line x1="150" y1="284" x2="150" y2="328" marker-end="url(#arrow)"></line>
-
-            <rect class="node" x="40" y="332" width="220" height="52" rx="10"></rect>
-            <text x="150" y="364" text-anchor="middle">Retrieval</text>
-
-            <line x1="150" y1="384" x2="150" y2="424"></line>
-            <line x1="90" y1="424" x2="430" y2="424"></line>
-            <line x1="90" y1="424" x2="90" y2="468" marker-end="url(#arrow)"></line>
-            <line x1="250" y1="424" x2="250" y2="468" marker-end="url(#arrow)"></line>
-            <line x1="430" y1="424" x2="430" y2="468" marker-end="url(#arrow)"></line>
-
-            <rect class="node" x="20" y="472" width="140" height="52" rx="10"></rect>
-            <text x="90" y="504" text-anchor="middle">Azure AI Search</text>
-            <rect class="node" x="180" y="472" width="140" height="52" rx="10"></rect>
-            <text x="250" y="504" text-anchor="middle">Azure models</text>
-            <rect class="node" x="360" y="472" width="140" height="52" rx="10"></rect>
-            <text x="430" y="504" text-anchor="middle">SQL</text>
-
-            <line x1="770" y1="284" x2="770" y2="424"></line>
-            <line x1="690" y1="424" x2="850" y2="424"></line>
-            <line x1="690" y1="424" x2="690" y2="468" marker-end="url(#arrow)"></line>
-            <line x1="850" y1="424" x2="850" y2="468" marker-end="url(#arrow)"></line>
-
-            <rect class="node" x="620" y="472" width="140" height="52" rx="10"></rect>
-            <text x="690" y="504" text-anchor="middle">SQL</text>
-            <rect class="node" x="780" y="472" width="140" height="52" rx="10"></rect>
-            <text x="850" y="504" text-anchor="middle">Blob</text>
-          </svg>
+          <p class="diagram-note">The React frontend calls the Quart API. Assistant chat, the agent runtime, and workflow execution stay on separate paths.</p>
+          <div class="flow" role="img" aria-label="React frontend connects to the Quart API. The Quart API connects to the assistant path, the agent runtime, and the workflow engine. The assistant path connects to retrieval, which uses Azure AI Search and SQL. Document ingestion rebuilds the Azure AI Search index. The workflow engine uses SQL and Blob. Azure AI Foundry provides OpenAI and Claude. Redis is used for response caching.">
+            <p class="flow-box flow-strong">React frontend</p>
+            <p class="flow-arrow" aria-hidden="true">↓</p>
+            <p class="flow-box flow-strong">Quart API</p>
+            <p class="flow-arrow" aria-hidden="true">↓</p>
+            <div class="flow-paths">
+              <div class="flow-path">
+                <p class="flow-box">Assistant path</p>
+                <p class="flow-arrow" aria-hidden="true">↓</p>
+                <p class="flow-box">Retrieval</p>
+                <p class="flow-arrow" aria-hidden="true">↓</p>
+                <p class="flow-store">Azure AI Search</p>
+                <p class="flow-store">SQL</p>
+              </div>
+              <div class="flow-path">
+                <p class="flow-box">Agent runtime</p>
+                <p class="flow-note">Separate from classic assistant chat</p>
+              </div>
+              <div class="flow-path">
+                <p class="flow-box">Workflow engine</p>
+                <p class="flow-arrow" aria-hidden="true">↓</p>
+                <p class="flow-store">SQL</p>
+                <p class="flow-store">Blob</p>
+              </div>
+            </div>
+            <div class="flow-paths flow-support">
+              <div class="flow-path">
+                <p class="flow-box">Document ingestion</p>
+                <p class="flow-arrow" aria-hidden="true">↓</p>
+                <p class="flow-store">Azure AI Search index</p>
+              </div>
+              <div class="flow-path">
+                <p class="flow-box">Azure AI Foundry</p>
+                <p class="flow-note">OpenAI and Claude</p>
+              </div>
+              <div class="flow-path">
+                <p class="flow-box">Redis</p>
+                <p class="flow-note">Response caching</p>
+              </div>
+            </div>
+          </div>
         </figure>
 
         <div class="case-studies">
           <article class="card case-card">
             <h3>Agent runtime</h3>
+            <figure class="diagram diagram-small">
+              <figcaption>Agent execution</figcaption>
+              <p class="flow-note">Creation</p>
+              <ol class="step-flow">
+                <li>Draft</li>
+                <li>Provisioning</li>
+                <li>Preview</li>
+                <li>Evaluation</li>
+                <li>Publishing</li>
+                <li>Monitoring</li>
+              </ol>
+              <p class="flow-note">Published chat</p>
+              <ol class="step-flow">
+                <li>Orchestrator ReAct loop</li>
+                <li>Bound tools</li>
+              </ol>
+            </figure>
             <dl class="fact-list">
               <div>
                 <dt>Responsibilities</dt>
@@ -157,6 +157,16 @@
 
           <article class="card case-card">
             <h3>Retrieval</h3>
+            <figure class="diagram diagram-small">
+              <figcaption>Four retrieval modes</figcaption>
+              <div class="mode-grid">
+                <p class="flow-box">Document RAG<span>Use-case index</span></p>
+                <p class="flow-box">Hybrid RAG<span>Document and SQL, fused evidence</span></p>
+                <p class="flow-box">Structured RAG<span>LangGraph natural language to SQL</span></p>
+                <p class="flow-box">Agentic RAG<span>Planner loop: document search, SQL, web search</span></p>
+              </div>
+              <p class="flow-note">Document RAG question answering on Quart: grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient.</p>
+            </figure>
             <dl class="fact-list">
               <div>
                 <dt>Responsibilities</dt>
@@ -175,6 +185,27 @@
 
           <article class="card case-card">
             <h3>Workflow engine</h3>
+            <figure class="diagram diagram-small">
+              <figcaption>Durable workflow execution</figcaption>
+              <p class="flow-note">Workflow definition</p>
+              <ol class="step-flow">
+                <li>JSON graph validated</li>
+                <li>Compiled</li>
+                <li>Published</li>
+              </ol>
+              <p class="flow-note">A run starts from</p>
+              <div class="mode-grid">
+                <p class="flow-box">Time-based schedules</p>
+                <p class="flow-box">Azure Blob Storage events</p>
+                <p class="flow-box">Outlook events</p>
+              </div>
+              <p class="flow-note">Execution</p>
+              <ol class="step-flow">
+                <li>Worker claims a SQL or memory queue item</li>
+                <li>Deterministic executor follows graph ports</li>
+                <li>Human review, then resume</li>
+              </ol>
+            </figure>
             <dl class="fact-list">
               <div>
                 <dt>Problem</dt>
@@ -197,6 +228,17 @@
 
           <article class="card case-card">
             <h3>Document ingestion</h3>
+            <figure class="diagram diagram-small">
+              <figcaption>Document ingestion</figcaption>
+              <ol class="step-flow">
+                <li>SQL-configured batch pipeline</li>
+                <li>Assign readers and chunkers</li>
+                <li>Split PDF, PPTX, and audio</li>
+                <li>Extract and enrich text</li>
+                <li>Rebuild Azure AI Search index with semantic ranking</li>
+                <li>Refresh: admin rescan and full index rebuild</li>
+              </ol>
+            </figure>
             <dl class="fact-list">
               <div>
                 <dt>Responsibilities</dt>
