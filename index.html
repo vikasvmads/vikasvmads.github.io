@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Vikas Mishra — Senior Software Engineer | AI Systems &amp; Agentic Architecture. Enterprise AI on Azure: SoothGPT / AuGENT, retrieval, agent runtime, workflow engine.">
-  <title>Vikas Mishra — Senior Software Engineer | AI Systems &amp; Agentic Architecture</title>
+  <meta name="description" content="Vikas Mishra — Senior GenAI Engineer | LLM Systems Architect. SoothGPT / AuGENT, retrieval, agents, and workflow systems.">
+  <title>Vikas Mishra — Senior GenAI Engineer | LLM Systems Architect</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,6 +14,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top">Vikas Mishra</a>
       <nav class="site-nav" aria-label="Page">
+        <a href="#summary">Summary</a>
         <a href="#case-study">Case study</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
@@ -28,14 +29,13 @@
       <section class="hero" aria-labelledby="name">
         <p class="kicker">Portfolio</p>
         <h1 id="name">Vikas Mishra</h1>
-        <p class="headline">Senior Software Engineer | AI Systems &amp; Agentic Architecture</p>
-        <p class="lede">Ten years of software engineering building enterprise AI on Azure — lead architect for SoothGPT / AuGENT: separate paths for assistants, a dedicated agent runtime, and a deterministic workflow engine, with retrieval and ingestion behind a Python Quart API.</p>
+        <p class="headline">Senior GenAI Engineer | LLM Systems Architect</p>
         <p class="meta">Bhopal, India · Soothsayer Analytics · August 2020 – Present</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="Vikas_Mishra_LLM_Systems_Architect_Resume.pdf" download>Download Resume</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/vikas-mishra-92970480" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:vikasmishra227@gmail.com">Email</a>
           <a class="btn btn-ghost" href="#contact">Contact</a>
-          <a class="btn btn-ghost btn-secondary" href="https://vikasmishra.medium.com" target="_blank" rel="noopener noreferrer">Medium</a>
         </div>
         <div class="glance" aria-label="Engineering at a glance">
           <h2 class="glance-heading">At a glance</h2>
@@ -46,25 +46,29 @@
             </div>
             <div class="glance-item">
               <p class="glance-stat">4</p>
-              <p class="glance-label">Retrieval / RAG architectures</p>
+              <p class="glance-label">Retrieval modes</p>
             </div>
             <div class="glance-item">
               <p class="glance-stat">3</p>
-              <p class="glance-label">Execution paths (assistant, agent runtime, workflow engine)</p>
-            </div>
-            <div class="glance-item">
-              <p class="glance-stat">Azure</p>
-              <p class="glance-label">Cloud infrastructure (App Service, AKS, AI Search)</p>
+              <p class="glance-label">Execution paths: assistant, agent runtime, workflow engine</p>
             </div>
           </div>
         </div>
       </section>
 
+      <section id="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <div class="prose">
+          <p>Senior GenAI Engineer and LLM systems architect with 10 years of software engineering experience. Lead Architect for SoothGPT / AuGENT at Soothsayer Analytics, with ownership of the platform architecture.</p>
+          <p>The platform keeps assistant provisioning, agent execution, and workflow execution on separate paths. Earlier work covers enterprise product engineering, backend systems, and full-stack delivery.</p>
+        </div>
+      </section>
+
       <section id="case-study" aria-labelledby="case-study-heading" class="case-study">
-        <h2 id="case-study-heading">Flagship case study — SoothGPT / AuGENT</h2>
+        <h2 id="case-study-heading">SoothGPT / AuGENT</h2>
         <p class="case-meta">Lead Architect · Soothsayer Analytics · 2023 – Present</p>
         <div class="prose">
-          <p>Enterprise GenAI platform where classic assistants, a dedicated agent runtime, and workflow execution stay on separate paths behind a Python Quart API. Ownership spans document ingestion and Azure AI Search, grounded question answering, agent execution with an orchestrator ReAct loop and bound tools, and a workflow engine that can wait for human review and resume.</p>
+          <p>Enterprise GenAI platform. Classic assistants, the agent runtime, and workflow execution stay on separate paths behind a Python Quart API.</p>
         </div>
 
         <figure class="diagram">
@@ -129,36 +133,67 @@
           </svg>
         </figure>
 
+        <article class="card workflow-card">
+          <h3>Workflow engine</h3>
+          <dl class="fact-list">
+            <div>
+              <dt>Problem</dt>
+              <dd>Workflow execution needs a predictable next step. A run can also need to wait for human review and resume.</dd>
+            </div>
+            <div>
+              <dt>Architecture</dt>
+              <dd>Workflows are JSON graphs that are validated, compiled, and published. A worker claims SQL or memory queue items and runs a deterministic executor. Execution starts from time-based schedules and from Azure Blob Storage and Outlook events.</dd>
+            </div>
+            <div>
+              <dt>Engineering decision</dt>
+              <dd>The executor follows graph ports instead of asking a model for the next step.</dd>
+            </div>
+          </dl>
+        </article>
+
         <div class="capability-grid">
           <article class="card">
             <h3>Agent runtime</h3>
-            <p>Designed and developed a dedicated agent runtime, separate from classic assistant chat. Creation moves from draft and provisioning through preview, evaluation, publishing, and monitoring. Published chat runs through an orchestrator ReAct loop and bound tools.</p>
-            <p>Implemented assistant provisioning for RAG and non-RAG use cases, including guided setup, ingestion progress, and In-Context Generation for non-RAG answers.</p>
+            <p>Dedicated agent runtime, separate from classic assistant chat. Creation moves from draft and provisioning through preview, evaluation, publishing, and monitoring. Published chat runs through an orchestrator ReAct loop and bound tools.</p>
+            <p>Assistant provisioning covers RAG and non-RAG use cases, including guided setup, ingestion progress, and In-Context Generation for non-RAG answers.</p>
           </article>
           <article class="card">
             <h3>Retrieval</h3>
-            <p>Architected four retrieval modes: Document RAG over a use-case index, Hybrid RAG that routes across document and SQL sources and fuses the evidence, Structured RAG as LangGraph natural-language-to-SQL over a schema index, and Agentic RAG as a LangGraph planner loop over document search, SQL, and web search.</p>
-            <p>Engineered Document RAG question answering on Quart, with grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient. LangGraph orchestrates intent classification and corrective retrieval. A citation opens the source PDF at the cited page and highlights the citation.</p>
-            <p>Developed document ingestion as a SQL-configured batch pipeline. It assigns readers and chunkers, splits PDF, PPTX, and audio, extracts and enriches text, and rebuilds an Azure AI Search index with semantic ranking. Refresh is an admin rescan and a full index rebuild.</p>
-          </article>
-          <article class="card">
-            <h3>Workflow engine</h3>
-            <p>Architected and developed a durable workflow engine. Workflows are JSON graphs that are validated, compiled, and published. A worker claims SQL or memory queue items and runs a deterministic executor that follows graph ports instead of asking a model for the next step. A run can wait for human review and resume. Execution starts from time-based schedules and from Azure Blob Storage and Outlook events.</p>
+            <p>Four retrieval modes: Document RAG over a use-case index, Hybrid RAG across document and SQL sources, Structured RAG as LangGraph natural-language-to-SQL, and Agentic RAG as a LangGraph planner loop over document search, SQL, and web search.</p>
+            <p>Document RAG question answering on Quart uses grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient. LangGraph orchestrates intent classification and corrective retrieval. A citation opens the source PDF at the cited page.</p>
+            <p>Document ingestion is a SQL-configured batch pipeline for PDF, PPTX, and audio. It rebuilds an Azure AI Search index with semantic ranking. Refresh is an admin rescan and a full index rebuild.</p>
           </article>
           <article class="card">
             <h3>Cloud infrastructure</h3>
-            <p>Hosted the product on Azure App Service and AKS, with Microsoft Entra ID authentication, role-based access control, and Azure Key Vault integration.</p>
-            <p>Integrated OpenAI and Claude through Azure AI Foundry, SharePoint and OneDrive knowledge retrieval, feature-flagged delegated-token access, Prompt Shields, Azure Content Safety, and Redis response caching.</p>
+            <p>Hosted on Azure App Service and AKS, with Microsoft Entra ID authentication, role-based access control, and Azure Key Vault.</p>
+            <p>OpenAI and Claude through Azure AI Foundry, SharePoint and OneDrive knowledge retrieval, Prompt Shields, Azure Content Safety, and Redis response caching.</p>
           </article>
+        </div>
+
+        <div class="decisions">
+          <h3>Architecture decisions</h3>
+          <ul>
+            <li>The agent runtime stays separate from the workflow engine. Published agent chat uses an orchestrator ReAct loop and bound tools. Workflow runs follow graph ports instead of asking a model for the next step.</li>
+            <li>Retrieval uses four modes because the sources differ: a document index, document and SQL evidence together, natural language to SQL, and a planner loop over document search, SQL, and web search.</li>
+            <li>Quart handles the API. Document RAG question answering runs on Quart, with grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient.</li>
+          </ul>
         </div>
       </section>
 
       <section id="experience" aria-labelledby="experience-heading">
         <h2 id="experience-heading">Experience</h2>
+        <ol class="timeline">
+          <li><span>2023 – Present</span> Senior GenAI Engineer / Lead Architect, Soothsayer Analytics · SoothGPT / AuGENT</li>
+          <li><span>August 2020 – 2023</span> Senior Full-Stack Developer, Soothsayer Analytics</li>
+          <li><span>January 2019 – February 2020</span> Full-Stack Developer, Devfolio</li>
+          <li><span>May 2018 – December 2018</span> Full-Stack Developer, Independent Freelancer</li>
+          <li><span>November 2016 – March 2018</span> Software Developer – Backend, ISC Software (CoreCard)</li>
+        </ol>
         <div class="role-list">
           <article class="role">
             <h3>Senior GenAI Engineer / Lead Architect</h3>
-            <p class="role-meta">Soothsayer Analytics · August 2020 – Present · <a href="#case-study">SoothGPT / AuGENT, 2023 – Present</a></p>
+            <p class="role-meta">Soothsayer Analytics · August 2020 – Present · SoothGPT / AuGENT, 2023 – Present</p>
+            <p>Lead Architect for the platform architecture of SoothGPT / AuGENT.</p>
           </article>
           <article class="role">
             <h3>Senior Full-Stack Developer</h3>
@@ -199,23 +234,23 @@
         <h2 id="skills-heading">Skills</h2>
         <div class="skill-grid">
           <div class="card">
-            <p class="skill-label">LLM systems &amp; agents</p>
-            <p>LangChain, LangGraph, Azure OpenAI, Azure AI Foundry, multi-tenant assistants, agents</p>
+            <p class="skill-label">System design</p>
+            <p>Workflows, Quart, AsyncIO, REST APIs, retrieval</p>
           </div>
           <div class="card">
-            <p class="skill-label">Retrieval &amp; ingestion</p>
-            <p>Document RAG, Hybrid RAG, Structured RAG, Agentic RAG, NL2SQL, semantic ranking, Azure AI Search</p>
+            <p class="skill-label">AI architecture</p>
+            <p>Multi-tenant assistants, agents, workflows, Document RAG, Hybrid RAG, Structured RAG, Agentic RAG</p>
           </div>
           <div class="card">
-            <p class="skill-label">System design &amp; runtime</p>
-            <p>workflows, Quart, AsyncIO, REST APIs, retrieval</p>
+            <p class="skill-label">Frameworks and models</p>
+            <p>LangChain, LangGraph, Azure OpenAI, Azure AI Foundry, Azure AI Search, NL2SQL, semantic ranking</p>
           </div>
           <div class="card">
             <p class="skill-label">Backend</p>
-            <p>Python, Node.js, Flask</p>
+            <p>Python, Quart, AsyncIO, REST APIs, Node.js, Flask</p>
           </div>
           <div class="card">
-            <p class="skill-label">Cloud &amp; hosting</p>
+            <p class="skill-label">Cloud and hosting</p>
             <p>Microsoft Azure, Azure App Service, AKS, Docker, Azure DevOps, Azure Blob Storage, Azure Key Vault</p>
           </div>
           <div class="card">
@@ -223,11 +258,11 @@
             <p>Azure SQL, SQL Server, Redis, Cosmos DB</p>
           </div>
           <div class="card">
-            <p class="skill-label">Identity &amp; safety</p>
+            <p class="skill-label">Identity and safety</p>
             <p>Microsoft Entra ID, MSAL, role-based access control, Prompt Shields, Azure Content Safety</p>
           </div>
           <div class="card wide">
-            <p class="skill-label">Frontend &amp; earlier stack</p>
+            <p class="skill-label">Frontend and earlier stack</p>
             <p>React, TypeScript, C#, ASP.NET MVC, PHP, SQL</p>
           </div>
         </div>
@@ -275,7 +310,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>Vikas Mishra · Senior Software Engineer | AI Systems &amp; Agentic Architecture · Bhopal, India</p>
+      <p>Vikas Mishra · Senior GenAI Engineer | LLM Systems Architect · Bhopal, India</p>
     </div>
   </footer>
 </body>
