@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vikas Mishra — Senior GenAI Engineer | LLM Systems Architect. SoothGPT / AuGENT, retrieval, agents, and workflow systems.">
+  <title>Vikas Mishra — Senior GenAI Engineer | LLM Systems Architect</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top">Vikas Mishra</a>
+      <nav class="site-nav" aria-label="Page">
+        <a href="#summary">Summary</a>
+        <a href="#work">Work</a>
+        <a href="#earlier">Earlier roles</a>
+        <a href="#publications">Publications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap" id="top">
+      <section class="hero" aria-labelledby="name">
+        <p class="kicker">Portfolio</p>
+        <h1 id="name">Vikas Mishra</h1>
+        <p class="headline">Senior GenAI Engineer | LLM Systems Architect</p>
+        <p class="meta">Bhopal, India · Soothsayer Analytics · August 2020 – Present</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/vikas-mishra-92970480">LinkedIn</a>
+          <a class="btn btn-ghost" href="mailto:vikasmishra227@gmail.com">Email</a>
+          <a class="btn btn-ghost" href="https://vikasmishra.medium.com">Medium</a>
+        </div>
+      </section>
+
+      <section id="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <div class="prose">
+          <p>Senior GenAI Engineer with 10 years of software engineering experience. Designs LLM systems that keep assistant provisioning, retrieval, agent execution, and workflow orchestration on separate paths. On SoothGPT / AuGENT, architects document ingestion and Azure AI Search, Quart question answering, a dedicated agent runtime, and a deterministic workflow engine with human review.</p>
+        </div>
+      </section>
+
+      <section id="work" aria-labelledby="work-heading">
+        <h2 id="work-heading">Selected work: SoothGPT / AuGENT</h2>
+        <div class="prose">
+          <p>Enterprise GenAI platform at Soothsayer Analytics, 2023 – Present. Senior GenAI Engineer / Lead Architect. Classic assistants, the agent runtime, and workflow execution stay on separate paths behind a Python Quart backend.</p>
+        </div>
+        <div class="card-grid" style="margin-top: 1rem;">
+          <article class="card">
+            <h3>Workflow engine</h3>
+            <p>Architected and developed a durable workflow engine. Workflows are JSON graphs that are validated, compiled, and published. A worker claims SQL or memory queue items and runs a deterministic executor that follows graph ports instead of asking a model for the next step. A run can wait for human review and resume. Execution starts from time-based schedules and from Azure Blob Storage and Outlook events.</p>
+          </article>
+          <article class="card">
+            <h3>Agent runtime</h3>
+            <p>Designed and developed a dedicated agent runtime, separate from classic assistant chat. Creation moves from draft and provisioning through preview, evaluation, publishing, and monitoring. Published chat runs through an orchestrator ReAct loop and bound tools.</p>
+          </article>
+          <article class="card">
+            <h3>Assistant provisioning</h3>
+            <p>Implemented assistant provisioning for RAG and non-RAG use cases, including guided setup, ingestion progress, and In-Context Generation for non-RAG answers.</p>
+          </article>
+          <article class="card">
+            <h3>Retrieval modes</h3>
+            <p>Architected four retrieval modes: Document RAG over a use-case index, Hybrid RAG that routes across document and SQL sources and fuses the evidence, Structured RAG as LangGraph natural-language-to-SQL over a schema index, and Agentic RAG as a LangGraph planner loop over document search, SQL, and web search.</p>
+          </article>
+          <article class="card">
+            <h3>Document RAG question answering</h3>
+            <p>Engineered Document RAG question answering on Quart, with grounded retrieval, streamed answers, source citations, and refusal when evidence is insufficient. LangGraph orchestrates intent classification and corrective retrieval. A citation opens the source PDF at the cited page and highlights the citation.</p>
+          </article>
+          <article class="card">
+            <h3>Document ingestion</h3>
+            <p>Developed document ingestion as a SQL-configured batch pipeline. It assigns readers and chunkers, splits PDF, PPTX, and audio, extracts and enriches text, and rebuilds an Azure AI Search index with semantic ranking. Refresh is an admin rescan and a full index rebuild.</p>
+          </article>
+          <article class="card">
+            <h3>Models, knowledge, and safety</h3>
+            <p>Integrated OpenAI and Claude through Azure AI Foundry, SharePoint and OneDrive knowledge retrieval, feature-flagged delegated-token access, Prompt Shields, Azure Content Safety, and Redis response caching.</p>
+          </article>
+          <article class="card">
+            <h3>Hosting and access</h3>
+            <p>Hosted the product on Azure App Service and AKS, with Microsoft Entra ID authentication, role-based access control, and Azure Key Vault integration.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="earlier" aria-labelledby="earlier-heading">
+        <h2 id="earlier-heading">Earlier roles</h2>
+        <div class="role-list">
+          <article class="role">
+            <h3>Senior Full-Stack Developer</h3>
+            <p class="role-meta">Soothsayer Analytics · Remote, India · August 2020 – 2023 · Enterprise Product Engineering</p>
+            <ul>
+              <li>Developed a document GenAI application with Azure OpenAI, Azure AI Search, Flask, React, and SQL Server, including Bring Your Own Document and DALL-E image generation.</li>
+              <li>Implemented the Demand and Price Prediction backend in a three-application procurement suite for a global petrochemical client, using ASP.NET MVC, C#, and SQL Server.</li>
+              <li>Developed ClientReviewHub for an auto-insurance client and integrated Google, Yelp, and Facebook review services with Node.js, React, and SQL Server.</li>
+              <li>Developed Soothsayer ChatBot with LangChain, Node.js, React, and Cosmos DB.</li>
+              <li>Contributed to Azure DevOps CI/CD, integration testing, UAT, production support, and maintenance across enterprise client products.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <h3>Full-Stack Developer</h3>
+            <p class="role-meta">Devfolio · January 2019 – February 2020</p>
+            <ul>
+              <li>Designed backend architecture and developed product features for a community hackathon platform in Node.js, React, and MongoDB.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <h3>Full-Stack Developer</h3>
+            <p class="role-meta">Independent Freelancer · May 2018 – December 2018</p>
+            <ul>
+              <li>Developed PHP, MySQL, HTML, and CSS content-management and e-commerce sites, telecom call-summary reporting, and backend fixes for open-source Zulip.</li>
+            </ul>
+          </article>
+          <article class="role">
+            <h3>Software Developer – Backend</h3>
+            <p class="role-meta">ISC Software (CoreCard) · November 2016 – March 2018 · Bhopal, India</p>
+            <ul>
+              <li>Developed net-banking, ATM card, PIN, and notification modules, and wrote SQL queries and stored procedures in C#, .NET, and SQL.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Technical skills</h2>
+        <div class="skill-grid">
+          <div class="card">
+            <p class="skill-label">LLM systems architecture</p>
+            <p>LangChain, LangGraph, Azure OpenAI, Azure AI Foundry, Azure AI Search, multi-tenant assistants, agents, workflows</p>
+          </div>
+          <div class="card">
+            <p class="skill-label">Retrieval and ingestion</p>
+            <p>Document RAG, Hybrid RAG, Structured RAG, Agentic RAG, NL2SQL, semantic ranking</p>
+          </div>
+          <div class="card">
+            <p class="skill-label">Backend</p>
+            <p>Python, Quart, AsyncIO, REST APIs, Node.js, Flask</p>
+          </div>
+          <div class="card">
+            <p class="skill-label">Cloud and hosting</p>
+            <p>Microsoft Azure, Azure App Service, AKS, Docker, Azure DevOps, Azure Blob Storage, Azure Key Vault</p>
+          </div>
+          <div class="card">
+            <p class="skill-label">Data</p>
+            <p>Azure SQL, SQL Server, Redis, Cosmos DB</p>
+          </div>
+          <div class="card">
+            <p class="skill-label">Identity and safety</p>
+            <p>Microsoft Entra ID, MSAL, role-based access control, Prompt Shields, Azure Content Safety</p>
+          </div>
+          <div class="card wide">
+            <p class="skill-label">Frontend and earlier stack</p>
+            <p>React, TypeScript, C#, ASP.NET MVC, PHP, SQL</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="publications" aria-labelledby="publications-heading">
+        <h2 id="publications-heading">Publications</h2>
+        <div class="pub-list">
+          <article class="pub">
+            <a class="title" href="https://vikasmishra.medium.com/agentic-rag-the-future-of-smarter-ai-systems-4cf370c2faf7">Agentic RAG: The Future of Smarter AI Systems</a>
+            <span class="source">Medium · 1 Apr 2026 · https://vikasmishra.medium.com/agentic-rag-the-future-of-smarter-ai-systems-4cf370c2faf7</span>
+          </article>
+          <article class="pub">
+            <a class="title" href="https://vikasmishra.medium.com/deploying-a-model-context-protocol-mcp-server-on-azure-using-python-and-fastmcp-248c565a0e14">Deploying an MCP Server on Azure Using Python and FastMCP</a>
+            <span class="source">Medium · 11 Jun 2025 · https://vikasmishra.medium.com/deploying-a-model-context-protocol-mcp-server-on-azure-using-python-and-fastmcp-248c565a0e14</span>
+          </article>
+          <article class="pub">
+            <a class="title" href="https://faun.pub/node-js-promise-in-depth-9007ce4a6ca4">Node.js: Promise In Depth</a>
+            <span class="source">Medium · 19 Feb 2022 · https://faun.pub/node-js-promise-in-depth-9007ce4a6ca4</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="education" aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <div class="prose">
+          <p>Bachelor of Engineering – Computer Science, TIT College, Bhopal. Rajiv Gandhi Proudyogiki Vishwavidyalaya, 2015.</p>
+        </div>
+      </section>
+
+      <section id="contact" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Contact</h2>
+        <div class="contact-block">
+          <p class="contact-line">
+            Email <a href="mailto:vikasmishra227@gmail.com">vikasmishra227@gmail.com</a>
+            · Phone <a href="tel:+919074465641">+91-9074465641</a>
+            · LinkedIn <a href="https://www.linkedin.com/in/vikas-mishra-92970480">linkedin.com/in/vikas-mishra-92970480</a>
+            · Medium <a href="https://vikasmishra.medium.com">vikasmishra.medium.com</a>
+            · Bhopal, India
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Vikas Mishra · Senior GenAI Engineer | LLM Systems Architect · Bhopal, India</p>
+    </div>
+  </footer>
+</body>
+</html>
